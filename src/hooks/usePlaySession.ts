@@ -20,7 +20,7 @@ interface UsePlaySessionProps {
   onRefreshCards: () => void;
 }
 
-export function usePlaySession({
+export default function usePlaySession({
   user,
   cards,
   onRefreshCards,
