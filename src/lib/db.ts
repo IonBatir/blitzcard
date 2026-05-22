@@ -9,8 +9,8 @@ import {
   updateDoc,
 } from "firebase/firestore";
 
+import { Flashcard } from "@/types";
 import { db } from "./firebase";
-import { Flashcard } from "./starterCards";
 
 const COLLECTION_USERS = "users";
 const COLLECTION_CARDS = "cards";
