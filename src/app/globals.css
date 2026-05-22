@@ -29,6 +29,59 @@
   .rotate-y-180 {
     transform: rotateY(180deg);
   }
+
+  /* Gender Border tokens */
+  .border-gender-der {
+    border-color: #93c5fd; /* blue-300 */
+  }
+  .border-gender-die {
+    border-color: #d8b4fe; /* purple-300 */
+  }
+  .border-gender-das {
+    border-color: #6ee7b7; /* emerald-300 */
+  }
+  .border-gender-none {
+    border-color: #e2e8f0; /* slate-200 */
+  }
+
+  /* Gender Badge tokens */
+  .badge-gender-der {
+    background-color: #eff6ff; /* blue-50 */
+    color: #1d4ed8; /* blue-700 */
+    border: 1px solid #dbeafe; /* blue-100 */
+  }
+  .badge-gender-die {
+    background-color: #faf5ff; /* purple-50 */
+    color: #7e22ce; /* purple-700 */
+    border: 1px solid #f3e8ff; /* purple-100 */
+  }
+  .badge-gender-das {
+    background-color: #ecfdf5; /* emerald-50 */
+    color: #047857; /* emerald-700 */
+    border: 1px solid #d1fae5; /* emerald-100 */
+  }
+  .badge-gender-none {
+    background-color: #f8fafc; /* slate-50 */
+    color: #475569; /* slate-600 */
+    border: 1px solid #f1f5f9; /* slate-100 */
+  }
+
+  /* Priority Badge tokens */
+  .badge-priority-high {
+    background-color: #fff1f2; /* rose-50 */
+    color: #be123c; /* rose-700 */
+    border-color: #ffe4e6; /* rose-100 */
+  }
+  .badge-priority-medium {
+    background-color: #fffbeb; /* amber-50 */
+    color: #b45309; /* amber-700 */
+    border-color: #fef3c7; /* amber-100 */
+  }
+  .badge-priority-low {
+    background-color: #ecfdf5; /* emerald-50 */
+    color: #047857; /* emerald-700 */
+    border-color: #d1fae5; /* emerald-100 */
+  }
 }
 
 body {

@@ -1,18 +1,7 @@
 import { Gender } from "@/types";
 import {
-  BADGE_DAS,
-  BADGE_DEFAULT,
-  BADGE_DER,
-  BADGE_DIE,
-  BORDER_DAS,
-  BORDER_DEFAULT,
-  BORDER_DER,
-  BORDER_DIE,
   PLACEHOLDER_CHAR,
-  PRIORITY_HIGH,
   PRIORITY_HIGH_THRESHOLD,
-  PRIORITY_LOW,
-  PRIORITY_MEDIUM,
   PRIORITY_MEDIUM_THRESHOLD,
   SPACE_CHAR,
   WORD_MASK,
@@ -21,24 +10,24 @@ import {
 export const getGenderBadgeClass = (gender: Gender) => {
   switch (gender) {
     case Gender.Der:
-      return BADGE_DER;
+      return "badge-gender-der";
     case Gender.Die:
-      return BADGE_DIE;
+      return "badge-gender-die";
     case Gender.Das:
-      return BADGE_DAS;
+      return "badge-gender-das";
     default:
-      return BADGE_DEFAULT;
+      return "badge-gender-none";
   }
 };
 
 export const getPriorityBadgeClass = (score: number) => {
   if (score >= PRIORITY_HIGH_THRESHOLD) {
-    return PRIORITY_HIGH;
+    return "badge-priority-high";
   }
   if (score >= PRIORITY_MEDIUM_THRESHOLD) {
-    return PRIORITY_MEDIUM;
+    return "badge-priority-medium";
   }
-  return PRIORITY_LOW;
+  return "badge-priority-low";
 };
 
 export const getPriorityLabel = (score: number) => {
@@ -56,17 +45,17 @@ export const getGenderBorderClass = (
   showGenderHint: boolean,
   isFlipped: boolean,
 ) => {
-  if (!showGenderHint && !isFlipped) return BORDER_DEFAULT;
+  if (!showGenderHint && !isFlipped) return "border-gender-none";
 
   switch (gender) {
     case Gender.Der:
-      return BORDER_DER;
+      return "border-gender-der";
     case Gender.Die:
-      return BORDER_DIE;
+      return "border-gender-die";
     case Gender.Das:
-      return BORDER_DAS;
+      return "border-gender-das";
     default:
-      return BORDER_DEFAULT;
+      return "border-gender-none";
   }
 };
 
@@ -98,4 +87,3 @@ export const getWordHint = (
 
   return "";
 };
-
