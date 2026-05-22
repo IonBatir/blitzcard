@@ -12,8 +12,8 @@ import {
 import { Flashcard } from "@/types";
 import { db } from "./firebase";
 
-const COLLECTION_USERS = "users";
-const COLLECTION_CARDS = "cards";
+export const COLLECTION_USERS = "users";
+export const COLLECTION_CARDS = "cards";
 
 export async function createUserProfile(
   userId: string,
