@@ -18,3 +18,20 @@ export interface Flashcard {
   lastReviewedAt: number;
   createdAt: number;
 }
+
+export enum AuthMode {
+  Login = "LOGIN",
+  Signup = "SIGNUP",
+}
+
+export enum ImageSourceType {
+  Upload = "UPLOAD",
+  Url = "URL",
+}
+
+export interface NavigationRoute {
+  label: string;
+  path: string;
+  iconName: string;
+}
+
