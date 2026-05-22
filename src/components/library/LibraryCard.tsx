@@ -1,12 +1,12 @@
 import { Trash2 } from "lucide-react";
 import Image from "next/image";
 
-import { Flashcard } from "@/types";
 import {
   getGenderBadgeClass,
   getPriorityBadgeClass,
   getPriorityLabel,
-} from "./utils";
+} from "@/lib/utils";
+import { Flashcard } from "@/types";
 
 interface LibraryCardProps {
   card: Flashcard;
