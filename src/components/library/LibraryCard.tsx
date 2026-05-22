@@ -1,12 +1,9 @@
 import { Trash2 } from "lucide-react";
 import Image from "next/image";
 
-import {
-  getGenderBadgeClass,
-  getPriorityBadgeClass,
-  getPriorityLabel,
-} from "@/lib/utils";
-import { Flashcard } from "@/types";
+import GenderBadge from "@/components/shared/GenderBadge";
+import PriorityBadge from "@/components/shared/PriorityBadge";
+import { Flashcard, Gender } from "@/types";
 
 interface LibraryCardProps {
   card: Flashcard;
@@ -21,10 +18,6 @@ export default function LibraryCard({
   isDeleting,
   onDelete,
 }: LibraryCardProps) {
-  const genderClass = getGenderBadgeClass(card.gender);
-  const priorityClass = getPriorityBadgeClass(card.priorityScore);
-  const priorityLabel = getPriorityLabel(card.priorityScore);
-
   return (
     <div className="group relative rounded-xl overflow-hidden bg-white border border-slate-200 hover:border-indigo-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between">
       <div className="relative w-full h-44 bg-slate-50 overflow-hidden border-b border-slate-100">
@@ -45,25 +38,23 @@ export default function LibraryCard({
           </div>
         )}
 
-        {card.gender !== "none" && (
-          <div
-            className={`absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${genderClass}`}
-          >
-            {card.gender}
-          </div>
+        {card.gender !== Gender.None && (
+          <GenderBadge
+            gender={card.gender}
+            className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px]"
+          />
         )}
 
-        <div
-          className={`absolute top-3 right-3 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider border ${priorityClass}`}
-        >
-          {priorityLabel}
-        </div>
+        <PriorityBadge
+          score={card.priorityScore}
+          className="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[10px]"
+        />
       </div>
 
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-2">
           <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">
-            {card.gender !== "none" ? (
+            {card.gender !== Gender.None ? (
               <>
                 <span className="text-slate-400 font-normal text-base mr-1.5">
                   {card.gender}
@@ -110,3 +101,4 @@ export default function LibraryCard({
     </div>
   );
 }
+
