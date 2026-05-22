@@ -10,7 +10,7 @@ import LoadingView from "./play/LoadingView";
 import Progress from "./play/Progress";
 
 import { usePlaySession } from "@/hooks";
-import { Flashcard } from "@/types";
+import { Flashcard, Gender } from "@/types";
 
 interface PlayViewProps {
   user: User;
@@ -70,7 +70,7 @@ export default function PlayView({
             guess={guess}
             onGuessChange={setGuess}
             onSubmit={handleSubmit}
-            genderDisabled={activeCard.gender === "none"}
+            genderDisabled={activeCard.gender === Gender.None}
             showGenderHint={showGenderHint}
             showLetterCountHint={showLetterCountHint}
             showFirstLetterHint={showFirstLetterHint}
