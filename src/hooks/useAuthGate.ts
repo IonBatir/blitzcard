@@ -12,11 +12,8 @@ import React, { useEffect, useState } from "react";
 
 import { COLLECTION_USERS, createUserProfile } from "@/lib/db";
 import { auth, db, googleProvider } from "@/lib/firebase";
+import { AuthMode } from "@/types";
 
-export enum AuthMode {
-  Login = "LOGIN",
-  Signup = "SIGNUP",
-}
 
 export default function useAuthGate() {
   const [user, setUser] = useState<User | null>(null);
