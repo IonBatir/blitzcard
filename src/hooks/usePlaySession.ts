@@ -12,6 +12,7 @@ const SCORE_INCREASE = 2;
 const MAX_SCORE = 10;
 const MIN_SCORE = 0;
 const TOP_SLICE_SIZE = 5;
+const SESSION_GOAL = 20;
 
 interface UsePlaySessionProps {
   user: User;
@@ -35,7 +36,6 @@ export function usePlaySession({
   const [showFirstLetterHint, setShowFirstLetterHint] = useState(false);
 
   const [sessionIndex, setSessionIndex] = useState(0);
-  const sessionGoal = 10;
 
   const selectNextCard = React.useCallback(() => {
     if (cards.length === 0) {
@@ -68,7 +68,7 @@ export function usePlaySession({
     }
   }, [cards, activeCard, selectNextCard]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!activeCard || hasGuessed) return;
 
@@ -115,7 +115,7 @@ export function usePlaySession({
     showLetterCountHint,
     showFirstLetterHint,
     sessionIndex,
-    sessionGoal,
+    sessionGoal: SESSION_GOAL,
     selectNextCard,
     handleSubmit,
     handleFlip,
