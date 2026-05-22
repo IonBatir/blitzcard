@@ -39,7 +39,7 @@ export default function LibraryView({
       {filteredCards.length === 0 ? (
         <EmptyState />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8">
           {filteredCards.map((card, index) => (
             <LibraryCard
               key={card.id}

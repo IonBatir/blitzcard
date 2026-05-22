@@ -52,7 +52,7 @@ export default function PlayView({
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-7xl mx-auto px-4 py-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start max-w-screen-2xl mx-auto px-6 py-6">
       <div className="w-full flex justify-center">
         <CardView
           card={activeCard}
@@ -64,7 +64,7 @@ export default function PlayView({
         />
       </div>
 
-      <div className="lg:sticky lg:top-32 flex flex-col gap-10 w-full max-w-xl mx-auto">
+      <div className="lg:sticky lg:top-32 flex flex-col gap-10 w-full">
         {!hasGuessed ? (
           <GuessForm
             guess={guess}

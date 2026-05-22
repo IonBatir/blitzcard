@@ -33,23 +33,28 @@ export default function CardView({
     showGenderHint,
     isFlipped,
   );
+  const wordHint = getWordHint(
+    card.word,
+    showFirstLetterHint,
+    showLetterCountHint,
+  );
 
   return (
     <div
-      onClick={onFlip}
-      className="w-full max-w-md h-[520px] perspective-1000 cursor-pointer select-none"
+      onDoubleClick={onFlip}
+      className="w-full max-w-xl perspective-1000 cursor-pointer"
     >
       <div
-        className={`relative w-full h-full transition-transform duration-700 transform-style-3d ${
+        className={`relative w-full transition-transform duration-700 transform-style-3d ${
           isFlipped ? "rotate-y-180" : ""
         }`}
       >
         <div
-          className={`absolute inset-0 w-full h-full backface-hidden rounded-2xl border-2 bg-white p-6 flex flex-col justify-between shadow-md transition-colors duration-300 ${borderClass}`}
+          className={`relative w-full backface-hidden rounded-2xl border-2 bg-white p-6 flex flex-col justify-between shadow-md transition-colors duration-300 ${borderClass}`}
         >
-          <div className="space-y-4">
+          <div className="space-y-2">
             {card.imageUrl ? (
-              <div className="relative w-full h-56 rounded-xl overflow-hidden bg-slate-50 border border-slate-100">
+              <div className="relative w-full h-64 rounded-xl overflow-hidden bg-slate-50 border border-slate-100">
                 <Image
                   src={card.imageUrl}
                   alt="Visual hint"
@@ -62,11 +67,13 @@ export default function CardView({
                 />
               </div>
             ) : (
-              <div className="w-full h-56 flex items-center justify-center text-slate-400 bg-slate-50 border border-slate-100 rounded-xl font-medium text-sm">
+              <div className="w-full h-64 flex items-center justify-center text-slate-400 bg-slate-50 border border-slate-100 rounded-xl font-medium text-sm">
                 No visual hint
               </div>
             )}
-
+            <p className="text-center text-sm text-slate-500">
+              Guess the word behind the image
+            </p>
             <div className="text-center py-2">
               {showGenderHint && card.gender !== Gender.None && (
                 <div className="flex justify-center mb-2">
@@ -77,14 +84,9 @@ export default function CardView({
                 </div>
               )}
               <h2 className="text-4xl font-extrabold tracking-wider text-slate-900 font-mono">
-                {getWordHint(
-                  card.word,
-                  showFirstLetterHint,
-                  showLetterCountHint,
-                ) || "_ ".repeat(card.word.length).trim()}
+                {wordHint}
               </h2>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
                 Example Sentence
@@ -97,7 +99,7 @@ export default function CardView({
           </div>
 
           <div className="text-center text-xs text-slate-400 font-bold uppercase tracking-widest animate-pulse mt-4">
-            Click to Flip
+            Double-click to Flip
           </div>
         </div>
 
