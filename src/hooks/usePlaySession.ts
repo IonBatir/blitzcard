@@ -3,16 +3,17 @@
 import { User } from "firebase/auth";
 import React, { useEffect, useState } from "react";
 
+import {
+  MAX_SCORE,
+  MIN_SCORE,
+  SCORE_DECREASE,
+  SCORE_INCREASE,
+  SESSION_GOAL,
+  TOP_SLICE_SIZE,
+} from "@/lib/constants";
 import { updateUserCard } from "@/lib/db";
 import { isFuzzyMatch } from "@/lib/fuzzyMatch";
 import { Flashcard } from "@/types";
-
-const SCORE_DECREASE = 3;
-const SCORE_INCREASE = 2;
-const MAX_SCORE = 10;
-const MIN_SCORE = 0;
-const TOP_SLICE_SIZE = 5;
-const SESSION_GOAL = 20;
 
 interface UsePlaySessionProps {
   user: User;
