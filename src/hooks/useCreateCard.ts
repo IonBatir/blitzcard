@@ -4,7 +4,11 @@ import { User } from "firebase/auth";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import React, { useState } from "react";
 
-import { DEFAULT_PRIORITY, INITIAL_COUNT } from "@/lib/constants";
+import {
+  DEFAULT_PRIORITY,
+  INITIAL_COUNT,
+  MAX_IMAGE_SIZE_MB,
+} from "@/lib/constants";
 import { addUserCard } from "@/lib/db";
 import { storage } from "@/lib/firebase";
 import { Gender, ImageSourceType } from "@/types";
@@ -35,6 +39,14 @@ export default function useCreateCard({
     setError("");
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image.");
+      return;
+    }
+    if (file.size >= MAX_IMAGE_SIZE_MB * 1024 * 1024) {
+      setError(`Please choose an image smaller than ${MAX_IMAGE_SIZE_MB} MB.`);
+      return;
+    }
 
     setUploading(true);
     try {
@@ -60,17 +72,20 @@ export default function useCreateCard({
     setError("");
     setSuccess(false);
 
-    if (!word || !translation || !exampleSentence) {
+    const text = {
+      word: word.trim(),
+      translation: translation.trim(),
+      exampleSentence: exampleSentence.trim(),
+    };
+    if (!text.word || !text.translation || !text.exampleSentence) {
       setError("Please fill in all required fields.");
       return;
     }
 
     try {
       await addUserCard(user.uid, {
-        word,
+        ...text,
         gender,
-        translation,
-        exampleSentence,
         imageUrl,
         priorityScore: DEFAULT_PRIORITY,
         correctCount: INITIAL_COUNT,

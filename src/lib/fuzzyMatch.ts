@@ -28,7 +28,7 @@ const MAX_ALLOWED_DISTANCE = 1;
 const INDEX_OFFSET_ONE = 1;
 
 export function normalizeText(text: string): string {
-  let normalized = text.toLowerCase().trim();
+  let normalized = text.normalize("NFC").toLowerCase().trim();
 
   normalized = normalized
     .replace(PATTERN_A, REPLACEMENT_A)
@@ -36,10 +36,13 @@ export function normalizeText(text: string): string {
     .replace(PATTERN_U, REPLACEMENT_U)
     .replace(PATTERN_SZ, REPLACEMENT_SZ);
 
-  const words = normalized.split(SPACE_CHARACTER);
+  const words = normalized.split(/\s+/);
   const filteredWords = words.filter((word) => !ARTICLES.includes(word));
 
-  return filteredWords.join(SPACE_CHARACTER).trim();
+  // The word itself can be an article, such as "ein"
+  return (filteredWords.length > 0 ? filteredWords : words).join(
+    SPACE_CHARACTER,
+  );
 }
 
 export function getLevenshteinDistance(a: string, b: string): number {

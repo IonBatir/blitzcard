@@ -23,7 +23,7 @@ export default function Progress({ sessionIndex, sessionGoal }: ProgressProps) {
             Card {currentCard} of {sessionGoal}
           </div>
         </div>
-        <div className="text-indigo-650 font-black text-2xl tracking-tighter">
+        <div className="text-indigo-600 font-black text-2xl tracking-tighter">
           {percentage}%
         </div>
       </div>

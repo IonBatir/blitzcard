@@ -3,7 +3,6 @@ import {
   PLACEHOLDER_CHAR,
   PRIORITY_HIGH_THRESHOLD,
   PRIORITY_MEDIUM_THRESHOLD,
-  SPACE_CHAR,
   WORD_MASK,
 } from "./constants";
 
@@ -60,30 +59,29 @@ export const getGenderBorderClass = (
 };
 
 export const getMaskedSentence = (exampleSentence: string, word: string) => {
-  const escapedWord = word.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
-  const wordPattern = new RegExp(`\\b${escapedWord}\\b`, "gi");
+  const escapedWord = word.trim().replace(/[\\^$*+?.()|[\]{}/]/g, "\\$&");
+  if (!escapedWord) return exampleSentence;
+
+  // \b only knows English letters, so it would miss "Fuß" and "Äpfel"
+  const wordPattern = new RegExp(
+    `(?<![\\p{L}\\p{N}])${escapedWord}(?![\\p{L}\\p{N}])`,
+    "giu",
+  );
   return exampleSentence.replace(wordPattern, WORD_MASK);
 };
 
+/** One "_" per letter, for example "H _ _ _". Words in a phrase stay apart. */
 export const getWordHint = (
   word: string,
   showFirstLetterHint: boolean,
   showLetterCountHint: boolean,
 ) => {
-  if (showFirstLetterHint) {
-    const firstLetter = word.charAt(0);
-    const remainingLength = word.length - 1;
-    const dashes = PLACEHOLDER_CHAR.repeat(remainingLength)
-      .split(SPACE_CHAR)
-      .join(SPACE_CHAR);
-    return `${firstLetter} ${dashes}`;
-  }
+  if (!showFirstLetterHint && !showLetterCountHint) return "";
 
-  if (showLetterCountHint) {
-    return PLACEHOLDER_CHAR.repeat(word.length)
-      .split(SPACE_CHAR)
-      .join(SPACE_CHAR);
-  }
-
-  return "";
+  return [...word]
+    .map((char, index) => {
+      if (/\s/.test(char)) return "\u00a0";
+      return index === 0 && showFirstLetterHint ? char : PLACEHOLDER_CHAR;
+    })
+    .join(" ");
 };

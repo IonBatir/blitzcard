@@ -31,7 +31,10 @@ export default function AuthForm({
   return (
     <form className="space-y-4" onSubmit={onSubmit}>
       {error && (
-        <div className="flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-600">
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-600"
+        >
           <AlertCircle className="h-5 w-5 shrink-0" />
           <span className="font-medium">{error}</span>
         </div>
@@ -50,6 +53,7 @@ export default function AuthForm({
             onChange={(e) => setEmail(e.target.value)}
             className="block w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-3.5 text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 sm:text-sm transition-all duration-300 hover:border-slate-400 focus:bg-white"
             placeholder="Email address"
+            aria-label="Email address"
           />
         </div>
 
@@ -59,12 +63,15 @@ export default function AuthForm({
             id="password"
             name="password"
             type="password"
-            autoComplete="current-password"
+            autoComplete={
+              mode === AuthMode.Login ? "current-password" : "new-password"
+            }
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="block w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-3.5 text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 sm:text-sm transition-all duration-300 hover:border-slate-400 focus:bg-white"
             placeholder="Password"
+            aria-label="Password"
           />
         </div>
 
@@ -75,11 +82,13 @@ export default function AuthForm({
               id="confirm-password"
               name="confirmPassword"
               type="password"
+              autoComplete="new-password"
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               className="block w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-3.5 text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 sm:text-sm transition-all duration-300 hover:border-slate-400 focus:bg-white"
               placeholder="Confirm password"
+              aria-label="Confirm password"
             />
           </div>
         )}

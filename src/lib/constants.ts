@@ -1,5 +1,3 @@
-import { NavigationRoute } from "@/types";
-
 export const APP_TITLE = "BLITZCARD";
 export const SUBTITLE_TEXT = "Learn German at lightning speed";
 
@@ -14,8 +12,9 @@ export const TOP_SLICE_SIZE = 5;
 export const SESSION_GOAL = 20;
 
 export const PLACEHOLDER_CHAR = "_";
-export const SPACE_CHAR = " ";
 export const WORD_MASK = "_____";
+
+export const MAX_IMAGE_SIZE_MB = 5; // also in storage.rules
 
 export const DEFAULT_PRIORITY = 10;
 export const INITIAL_COUNT = 0;
