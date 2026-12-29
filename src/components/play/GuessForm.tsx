@@ -46,7 +46,7 @@ export default function GuessForm({
             value={guess}
             onChange={(e) => onGuessChange(e.target.value)}
             placeholder="Enter your answer..."
-            className="w-full h-14 px-6 rounded-lg bg-white border border-slate-200 text-lg text-slate-900 placeholder-slate-400 focus:border-indigo-650 focus:outline-none focus:ring-1 focus:ring-indigo-650 shadow-sm"
+            className="w-full h-14 px-6 rounded-lg bg-white border border-slate-200 text-lg text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 shadow-sm"
           />
           <button
             type="submit"
@@ -59,7 +59,7 @@ export default function GuessForm({
       </div>
 
       <div className="border-t border-slate-200 pt-6">
-        <span className="block text-xs font-bold uppercase tracking-widest text-slate-550 mb-4">
+        <span className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">
           Hints
         </span>
         <div className="flex flex-wrap gap-3">

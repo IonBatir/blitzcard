@@ -10,10 +10,10 @@ import {
 import { doc, getDoc } from "firebase/firestore";
 import React, { useEffect, useState } from "react";
 
+import { getAuthErrorMessage } from "@/lib/authErrors";
 import { COLLECTION_USERS, createUserProfile } from "@/lib/db";
 import { auth, db, googleProvider } from "@/lib/firebase";
 import { AuthMode } from "@/types";
-
 
 export default function useAuthGate() {
   const [user, setUser] = useState<User | null>(null);
@@ -45,9 +45,8 @@ export default function useAuthGate() {
         await createUserProfile(result.user.uid, result.user.email || "");
       }
     } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : "Failed to sign in with Google";
-      setError(errorMessage);
+      console.error(err);
+      setError(getAuthErrorMessage(err));
     } finally {
       setActionLoading(false);
     }
@@ -80,9 +79,8 @@ export default function useAuthGate() {
         await createUserProfile(result.user.uid, email);
       }
     } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : "Authentication failed";
-      setError(errorMessage);
+      console.error(err);
+      setError(getAuthErrorMessage(err));
     } finally {
       setActionLoading(false);
     }

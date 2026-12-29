@@ -30,6 +30,7 @@ export default function PlayView({
     isFlipped,
     hasGuessed,
     isCorrect,
+    saveError,
     showGenderHint,
     showLetterCountHint,
     showFirstLetterHint,
@@ -54,10 +55,13 @@ export default function PlayView({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start max-w-screen-2xl mx-auto px-6 py-6">
       <div className="w-full flex justify-center">
+        {/* A new key shows the next card face up at once. Turning the old one
+            back over would reveal the next answer on the way. */}
         <CardView
+          key={sessionIndex}
           card={activeCard}
           isFlipped={isFlipped}
-          onFlip={handleFlip}
+          onFlip={hasGuessed ? undefined : handleFlip}
           showGenderHint={showGenderHint}
           showLetterCountHint={showLetterCountHint}
           showFirstLetterHint={showFirstLetterHint}
@@ -83,6 +87,7 @@ export default function PlayView({
             isCorrect={!!isCorrect}
             correctWord={activeCard.word}
             guess={guess}
+            error={saveError}
             onNextCard={selectNextCard}
           />
         )}

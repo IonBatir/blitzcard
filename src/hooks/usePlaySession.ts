@@ -3,16 +3,10 @@
 import { User } from "firebase/auth";
 import React, { useEffect, useState } from "react";
 
-import {
-  MAX_SCORE,
-  MIN_SCORE,
-  SCORE_DECREASE,
-  SCORE_INCREASE,
-  SESSION_GOAL,
-  TOP_SLICE_SIZE,
-} from "@/lib/constants";
+import { SESSION_GOAL } from "@/lib/constants";
 import { updateUserCard } from "@/lib/db";
 import { isFuzzyMatch } from "@/lib/fuzzyMatch";
+import { pickNextCard, scoreGuess } from "@/lib/session";
 import { Flashcard } from "@/types";
 
 interface UsePlaySessionProps {
@@ -36,29 +30,24 @@ export default function usePlaySession({
   const [showLetterCountHint, setShowLetterCountHint] = useState(false);
   const [showFirstLetterHint, setShowFirstLetterHint] = useState(false);
 
+  const [saveError, setSaveError] = useState("");
   const [sessionIndex, setSessionIndex] = useState(0);
 
   const selectNextCard = React.useCallback(() => {
-    if (cards.length === 0) {
-      setActiveCard(null);
-      return;
-    }
+    const nextCard = pickNextCard(cards, activeCard?.id);
+    setActiveCard(nextCard);
+    if (!nextCard) return;
 
-    const sorted = [...cards].sort((a, b) => b.priorityScore - a.priorityScore);
-    const sliceLimit = Math.min(TOP_SLICE_SIZE, sorted.length);
-    const randomIndex = Math.floor(Math.random() * sliceLimit);
-    const selectedCard = sorted[randomIndex];
-
-    setActiveCard(selectedCard);
     setGuess("");
     setIsFlipped(false);
     setHasGuessed(false);
     setIsCorrect(null);
+    setSaveError("");
     setShowGenderHint(false);
     setShowLetterCountHint(false);
     setShowFirstLetterHint(false);
     setSessionIndex((prev) => prev + 1);
-  }, [cards]);
+  }, [cards, activeCard]);
 
   useEffect(() => {
     if (!activeCard && cards.length > 0) {
@@ -77,26 +66,19 @@ export default function usePlaySession({
     setIsCorrect(correct);
     setHasGuessed(true);
 
-    let newScore = activeCard.priorityScore;
-    let correctCount = activeCard.correctCount;
-    let incorrectCount = activeCard.incorrectCount;
+    if (!correct) setIsFlipped(true);
 
-    if (correct) {
-      newScore = Math.max(MIN_SCORE, activeCard.priorityScore - SCORE_DECREASE);
-      correctCount += 1;
-    } else {
-      newScore = Math.min(MAX_SCORE, activeCard.priorityScore + SCORE_INCREASE);
-      incorrectCount += 1;
-      setIsFlipped(true);
+    try {
+      await updateUserCard(
+        user.uid,
+        activeCard.id,
+        scoreGuess(activeCard, correct),
+      );
+      onRefreshCards();
+    } catch (err) {
+      console.error(err);
+      setSaveError("Your answer could not be saved. Check your connection.");
     }
-
-    await updateUserCard(user.uid, activeCard.id, {
-      priorityScore: newScore,
-      correctCount,
-      incorrectCount,
-    });
-
-    onRefreshCards();
   };
 
   const handleFlip = () => {
@@ -112,6 +94,7 @@ export default function usePlaySession({
     isFlipped,
     hasGuessed,
     isCorrect,
+    saveError,
     showGenderHint,
     showLetterCountHint,
     showFirstLetterHint,
