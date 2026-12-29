@@ -91,7 +91,7 @@ test("README screenshots", async ({ page, request }) => {
 
   await page.goto("/library");
   await expect(page.getByText("My Library (6)")).toBeVisible();
-  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("img")).toHaveCount(CARDS.length);
   await shoot("library");
 
   await page.setViewportSize({ width: 390, height: 844 });
