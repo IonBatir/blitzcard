@@ -56,9 +56,9 @@ export default function LibraryCard({
           <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">
             {card.gender !== Gender.None ? (
               <>
-                <span className="text-slate-400 font-normal text-base mr-1.5">
+                <span className="text-slate-400 font-normal text-base">
                   {card.gender}
-                </span>
+                </span>{" "}
                 {card.word}
               </>
             ) : (

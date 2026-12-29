@@ -37,7 +37,7 @@ test("a new user can create a card, play it and delete it", async ({ page }) => 
   await page.getByLabel("Guess the word").press("Enter");
   await expect(page.getByText("Correct!")).toBeVisible();
 
-  await page.goto("/library");
+  await page.getByRole("link", { name: "Library" }).click();
   await expect(page.getByText("My Library (1)")).toBeVisible();
   await expect(page.getByText("Correct: 1")).toBeVisible();
 
