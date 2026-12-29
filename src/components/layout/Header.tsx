@@ -35,7 +35,7 @@ export default function Header({
   const mobileNavItemClass = (path: string) => {
     const base =
       "flex items-center justify-center p-2.5 rounded-lg text-sm font-semibold transition-all duration-300 cursor-pointer ";
-    const active = "bg-indigo-50 text-indigo-650 border border-indigo-100";
+    const active = "bg-indigo-50 text-indigo-600 border border-indigo-100";
     const inactive =
       "text-slate-500 hover:text-slate-800 hover:bg-slate-50 border border-transparent";
     return pathname === path ? base + active : base + inactive;
@@ -74,7 +74,7 @@ export default function Header({
           )}
           <button
             onClick={onSignOut}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-red-650 hover:border-red-200 hover:bg-red-550 text-xs font-semibold transition-all duration-300 cursor-pointer"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-red-600 hover:border-red-200 hover:bg-red-50 text-xs font-semibold transition-all duration-300 cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out

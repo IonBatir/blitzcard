@@ -40,16 +40,14 @@ export default function CardView({
   );
 
   return (
-    <div
-      onDoubleClick={onFlip}
-      className="w-full max-w-xl perspective-1000 cursor-pointer"
-    >
+    <div onDoubleClick={onFlip} className="w-full max-w-xl perspective-1000">
       <div
         className={`relative w-full transition-transform duration-700 transform-style-3d ${
           isFlipped ? "rotate-y-180" : ""
         }`}
       >
         <div
+          inert={isFlipped}
           className={`relative w-full backface-hidden rounded-2xl border-2 bg-white p-6 flex flex-col justify-between shadow-md transition-colors duration-300 ${borderClass}`}
         >
           <div className="space-y-2">
@@ -83,7 +81,10 @@ export default function CardView({
                   />
                 </div>
               )}
-              <h2 className="text-4xl font-extrabold tracking-wider text-slate-900 font-mono">
+              <h2
+                aria-label={wordHint ? `Hint: ${wordHint}` : undefined}
+                className="text-3xl font-extrabold min-h-10 text-slate-900 font-mono"
+              >
                 {wordHint}
               </h2>
             </div>
@@ -91,19 +92,20 @@ export default function CardView({
               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
                 Example Sentence
               </p>
-              <p className="text-base text-slate-800 italic line-clamp-3">
+              <p
+                lang="de"
+                className="text-base text-slate-800 italic line-clamp-3"
+              >
                 &ldquo;{getMaskedSentence(card.exampleSentence, card.word)}
                 &rdquo;
               </p>
             </div>
           </div>
 
-          <div className="text-center text-xs text-slate-400 font-bold uppercase tracking-widest animate-pulse mt-4">
-            Double-click to Flip
-          </div>
         </div>
 
         <div
+          inert={!isFlipped}
           className={`absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-2xl border-2 bg-white p-6 flex flex-col justify-between shadow-md transition-colors duration-300 ${borderClass}`}
         >
           <div className="space-y-4">
@@ -116,7 +118,10 @@ export default function CardView({
                   />
                 </div>
               )}
-              <h2 className="text-4xl font-black tracking-tight text-slate-900">
+              <h2
+                lang="de"
+                className="text-4xl font-black tracking-tight text-slate-900"
+              >
                 {card.word}
               </h2>
             </div>
@@ -125,7 +130,7 @@ export default function CardView({
               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider">
                 Meaning
               </p>
-              <p className="text-2xl font-extrabold text-indigo-650">
+              <p className="text-2xl font-extrabold text-indigo-600">
                 {card.translation}
               </p>
             </div>
@@ -134,7 +139,10 @@ export default function CardView({
               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
                 Example Sentence
               </p>
-              <p className="text-base text-slate-800 italic line-clamp-3">
+              <p
+                lang="de"
+                className="text-base text-slate-800 italic line-clamp-3"
+              >
                 &ldquo;{card.exampleSentence}&rdquo;
               </p>
             </div>
@@ -162,6 +170,16 @@ export default function CardView({
           </div>
         </div>
       </div>
+
+      {onFlip && (
+        <button
+          type="button"
+          onClick={onFlip}
+          className="block mx-auto mt-4 px-4 py-2 rounded-lg text-xs text-slate-500 font-bold uppercase tracking-widest hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-600 cursor-pointer"
+        >
+          Flip card
+        </button>
+      )}
     </div>
   );
 }

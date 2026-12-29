@@ -33,7 +33,7 @@ export default function LibraryCard({
             fetchPriority={index < 2 ? "high" : undefined}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-slate-450 bg-slate-50">
+          <div className="w-full h-full flex items-center justify-center text-slate-400 bg-slate-50">
             No image
           </div>
         )}
@@ -65,10 +65,10 @@ export default function LibraryCard({
               card.word
             )}
           </h3>
-          <p className="text-base text-indigo-650 font-bold">
+          <p className="text-base text-indigo-600 font-bold">
             {card.translation}
           </p>
-          <p className="text-sm text-slate-650 italic line-clamp-2 mt-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 font-serif">
+          <p className="text-sm text-slate-600 italic line-clamp-2 mt-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 font-serif">
             &ldquo;{card.exampleSentence}&rdquo;
           </p>
         </div>
@@ -83,16 +83,19 @@ export default function LibraryCard({
             </span>
             <span>
               Incorrect:{" "}
-              <strong className="text-rose-550 font-extrabold">
+              <strong className="text-rose-600 font-extrabold">
                 {card.incorrectCount}
               </strong>
             </span>
           </div>
 
           <button
-            onClick={() => onDelete(card.id)}
+            onClick={() => {
+              if (window.confirm(`Delete "${card.word}"?`)) onDelete(card.id);
+            }}
+            aria-label={`Delete ${card.word}`}
             disabled={isDeleting}
-            className="text-slate-405 hover:text-rose-600 hover:bg-rose-50 p-2 rounded-lg transition-colors disabled:opacity-40 cursor-pointer"
+            className="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-2 rounded-lg transition-colors disabled:opacity-40 cursor-pointer"
           >
             <Trash2 className="h-4.5 w-4.5" />
           </button>
@@ -101,4 +104,3 @@ export default function LibraryCard({
     </div>
   );
 }
-

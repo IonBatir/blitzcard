@@ -43,9 +43,7 @@ export default function CreateView({ user, onCardCreated }: CreateViewProps) {
     gender,
     translation: translation || "translation",
     exampleSentence: exampleSentence || "Here is the example sentence.",
-    imageUrl:
-      imageUrl ||
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=80",
+    imageUrl,
     priorityScore: DEFAULT_PRIORITY,
     correctCount: INITIAL_COUNT,
     incorrectCount: INITIAL_COUNT,
